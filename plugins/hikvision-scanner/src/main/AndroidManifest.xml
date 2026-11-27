@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <queries>
+        <package android:name="com.hikvision.scannerservice" />
+        <intent>
+            <action android:name="android.intent.action.SCANNER_SERVICE" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SCANNER_SERVICE_DECODE" />
+        </intent>
+    </queries>
+
+    <application>
+        <meta-data
+            android:name="com.newland.plugin.hikvision-scanner"
+            android:value="com.newland.plugins.hikvision.HikvisionScannerPlugin" />
+    </application>
+</manifest>

@@ -14,6 +14,7 @@ NewLandPlugins
 ├── zijin-all            # 聚合紫金 / Chainway 公开插件
 └── plugins/             # 自动发现：增删目录即可
     ├── uhf / n1-scanner / hc-power / nlsdk / serial-port   # Newland HC
+    ├── hikvision-scanner                                   # 海康红外扫码（AIDL）
     ├── usb-camera                                          # USB 摄像头人脸
     ├── zijin-uhf / zijin-scan / zijin-fingerprint          # 紫金设备
     └── cw-*                                                # 内部厂商 AAR/JAR
@@ -40,7 +41,7 @@ dependencyResolutionManagement {
 
 ```gradle
 dependencies {
-    implementation platform('com.github.violet000.NewLandPlugins:newland-bom:1.1.22')
+    implementation platform('com.github.violet000.NewLandPlugins:newland-bom:1.1.23')
     implementation 'com.github.violet000.NewLandPlugins:uhf'
     implementation 'com.github.violet000.NewLandPlugins:n1-scanner'
 }
@@ -50,9 +51,9 @@ dependencies {
 
 ```gradle
 dependencies {
-    implementation 'com.github.violet000.NewLandPlugins:newland-all:1.1.22'
+    implementation 'com.github.violet000.NewLandPlugins:newland-all:1.1.23'
     // 紫金 / Chainway（原 Cordova 插件）：
-    // implementation 'com.github.violet000.NewLandPlugins:zijin-all:1.1.22'
+    // implementation 'com.github.violet000.NewLandPlugins:zijin-all:1.1.23'
 }
 ```
 
@@ -61,10 +62,11 @@ dependencies {
 紫金能力按需引入：
 
 ```gradle
-implementation 'com.github.violet000.NewLandPlugins:zijin-uhf:1.1.22'
-implementation 'com.github.violet000.NewLandPlugins:zijin-scan:1.1.22'
-implementation 'com.github.violet000.NewLandPlugins:zijin-fingerprint:1.1.22'
-implementation 'com.github.violet000.NewLandPlugins:usb-camera:1.1.22'
+implementation 'com.github.violet000.NewLandPlugins:zijin-uhf:1.1.23'
+implementation 'com.github.violet000.NewLandPlugins:zijin-scan:1.1.23'
+implementation 'com.github.violet000.NewLandPlugins:zijin-fingerprint:1.1.23'
+implementation 'com.github.violet000.NewLandPlugins:usb-camera:1.1.23'
+implementation 'com.github.violet000.NewLandPlugins:hikvision-scanner:1.1.23'
 ```
 
 ## 用法
@@ -103,6 +105,24 @@ scanner.startScan();
 // onPause
 scanner.close();
 ```
+
+### 海康红外扫码
+
+机型前提：海康 PDA（系统扫码服务 `com.hikvision.scannerservice`）。对接方式与官方 `scandemo` 一致：AIDL 配置 + 广播开关/收码。对外 API 对齐 N1。
+
+```java
+HikvisionScanner scanner = new HikvisionScanner(context);
+scanner.setListener((data, len) -> {
+    String barcode = new String(data, 0, len);
+});
+scanner.open();                 // 绑定 AIDL，写入广播默认配置
+scanner.startScan();            // 单次：扫到一条自动停止
+// scanner.startContinuousScan(); // 连续：直到 stopScan / close
+scanner.stopScan();
+scanner.close();                // onPause / onDestroy
+```
+
+进阶配置可直接拿 AIDL：`scanner.getScannerInterface()`。图片外置解码（工具 ≥ 2.4.0）：`openDecode()` + `decodeImage(3, path)`。
 
 ### 紫金 UHF / 扫码 / 指纹（原 Cordova）
 

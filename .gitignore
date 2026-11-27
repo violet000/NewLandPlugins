@@ -17,3 +17,7 @@ local.properties
 /NewLandHCUHF/
 /NewlandN1/
 /cordova-plugins/
+
+# Vendor sample projects kept locally for reference (not published)
+/scandemo/
+/._scandemo

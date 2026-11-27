@@ -1,0 +1,2 @@
+-keep class com.hikvision.scannerservice.** { *; }
+-keep class com.hikvision.scanner.** { *; }
